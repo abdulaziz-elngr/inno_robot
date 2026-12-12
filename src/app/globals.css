@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fdfdff;
+  --fg: #1b1530;
+  --muted: #5b5470;
+  --subtle: #6f6987;
+  --border: #e4dff0;
+  --card: #ffffff;
+  --ring: #654b99;
+
+  /* Face = logo purple (#654B99) */
+  --face-stroke: #654b99;
+  --face-soft: #e6def2;
+  --face-iris: #2a1b4d;
+  --face-glow: #8a68cc;
+  --face-brow: #8e74bd;
+  --face-cheek: #9a82c5;
+  --face-tongue: #a58dd0;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0d0b14;
+  --fg: #f1eefb;
+  --muted: #b2abc9;
+  --subtle: #928ba9;
+  --border: #272238;
+  --card: #15121f;
+  --ring: #b9a3ee;
+
+  --face-stroke: #a58de0;
+  --face-soft: #e6def2;
+  --face-iris: #1e1238;
+  --face-glow: #8a68cc;
+  --face-brow: #8c72c4;
+  --face-cheek: #8c72c4;
+  --face-tongue: #a58dd0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-ring: var(--ring);
+
+  --color-primary: #654b99;
+  --color-primary-deep: #4a3573;
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-error: #dc2626;
+
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  button {
+    font: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
